@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Live Stock Market (Fake) Demo</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/luxon@3/build/global/luxon.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-luxon@1"></script>
+  <script src="./js/fake-stock-market.js"></script>
+  <script src="./js/stock-chart-widget.js"></script>
+</head>
+<body>
+  <h2>Live Stock Market (Fake) Demo</h2>
+
+  <div id="controls">
+    <button id="pauseBtn">Pause</button>
+    <button id="resumeBtn">Resume</button>
+    <button id="resetBtn">Reset</button>
+    <label>Interval:
+      <select id="intervalSelect">
+        <option value="1000">1s</option>
+        <option value="2000">2s</option>
+        <option value="5000">5s</option>
+      </select>
+    </label>
+    <input type="text" id="newStockInput" placeholder="Enter stock name" />
+    <button id="addStockBtn">Add Stock</button>
+  </div>
+
+  <div id="widget">
+    <canvas id="stockChart"></canvas>
+  </div>
+
+  <script>
+    // --- Initialize Widget ---
+    const stockNames = ['HDFCBANK'];
+    const widget = new StockChartWidget('stockChart', stockNames);
+
+    document.getElementById('pauseBtn').addEventListener('click', () => widget.market.pause());
+    document.getElementById('resumeBtn').addEventListener('click', () => widget.market.start());
+    document.getElementById('resetBtn').addEventListener('click', () => widget.resetChart());
+
+    document.getElementById('intervalSelect').addEventListener('change', (e) => {
+      widget.market.setIntervalRate(parseInt(e.target.value));
+    });
+
+    // Add new stock dynamically
+    document.getElementById('addStockBtn').addEventListener('click', () => {
+      const newStock = document.getElementById('newStockInput').value.trim().toUpperCase();
+      if (!newStock) return;
+
+      widget.addStock(newStock);
+      document.getElementById('newStockInput').value = '';
+    });
+
+  </script>
+</body>
+</html>

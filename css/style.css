@@ -1,0 +1,53 @@
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #f5f6fa;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+h2 {
+  margin-bottom: 20px;
+  color: #2f3640;
+}
+
+#controls {
+  margin-bottom: 15px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+#controls button, #controls select {
+  padding: 8px 14px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.2s ease;
+}
+
+#controls button:hover {
+  opacity: 0.85;
+}
+
+#pauseBtn { background-color: #e84118; color: white; }
+#resumeBtn { background-color: #44bd32; color: white; }
+#resetBtn { background-color: #00a8ff; color: white; }
+#intervalSelect { background-color: #f0f0f0; }
+
+#widget {
+  width: 900px;
+  max-width: 95%;
+  height: 450px;
+  background: white;
+  padding: 15px;
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+canvas {
+  width: 100%;
+  height: 100%;
+}
